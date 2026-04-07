@@ -3,6 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UsuariosController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\GorraController;
+use App\Http\Controllers\PedidoController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -41,3 +45,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
         AuthController::class, 'adminDashboard'
      ])->name('admin-dashboard');
 });
+
+Route::get('/home', [HomeController::class, 'index'])->middleware('auth')->name('home');
+
+Route::resource('gorras', GorraController::class)->middleware('auth');
+
+Route::resource('pedidos', PedidoController::class)->middleware('auth');

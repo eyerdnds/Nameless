@@ -7,6 +7,8 @@ use App\Models\Usuarios;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\LoginMail;
 
 class AuthController extends Controller
 {
@@ -39,7 +41,7 @@ class AuthController extends Controller
         // Iniciar sesión de forma automática
         Auth::login($user);
 
-        return redirect()->route('usuarios.index');
+        return redirect()->route('home');
 
     }
 
@@ -51,6 +53,7 @@ class AuthController extends Controller
     // Método para iniciar sesión
     public function login(Request $request){
 
+        
         //Validar los valores del formulario
         $data = $request->validate([
             'email' => 'required|email',
@@ -61,8 +64,11 @@ class AuthController extends Controller
         if(Auth::attempt($data)){
             // Obtener información de la sesión y generar sus credenciales
             $request -> session()->regenerate();
+
+            $user = Auth::user();
+            Mail::to('pbjo231105@upemor.edu.mx')->send(new LoginMail($user));
             // Redireccionar al usuario con su sesión iniciada
-            return redirect()->route('usuarios.index');
+            return redirect()->route('home');
         } 
 
         // Si los datos estan mal se manda un mensaje de error

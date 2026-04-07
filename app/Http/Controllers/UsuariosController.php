@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 use App\Models\Usuarios;
+use Illuminate\Support\Facades\Http;
 
 
 class UsuariosController extends Controller
@@ -15,8 +16,11 @@ class UsuariosController extends Controller
     public function index()
     {
         $usuarios = Usuarios::all();
-        return view('usuarios.index', compact('usuarios'));
 
+        $response = Http::get('https://api.escuelajs.co/api/v1/products?limit=9&offset=0');
+        $productos = $response->json();
+
+        return view('usuarios.index', compact('usuarios', 'productos'));
     }
 
     /**
@@ -79,4 +83,5 @@ class UsuariosController extends Controller
         $usuario->delete();
         return redirect()->route('usuarios.index')->with('success', 'Usuario eliminado');
     }
+
 }

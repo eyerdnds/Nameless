@@ -18,7 +18,7 @@ class VerificarUsuario
     public function handle(Request $request, Closure $next): Response
     {   
         if (!Auth::check()) {
-            return redirect()->route('registro')->with('error', 'Debes iniciar sesión para acceder a esta página.');
+            return redirect()->route('acceso')->with('error', 'Debes iniciar sesión para acceder a esta página.');
         }
         return $next($request);
     }
