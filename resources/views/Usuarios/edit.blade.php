@@ -28,6 +28,13 @@
             <option value="admin" {{ $usuario->rol == 'admin' ? 'selected' : '' }}>Administrador</option>
         </select> <br><br>
 
+        <div>
+            <input type="checkbox" name="is_admin" value="1"
+                {{ $usuario->is_admin ? 'checked' : '' }}>
+            <label>Es administrador</label>
+        </div>
+        <br><br>
+        
         <button type="submit">Guardar Cambios</button>
         <a href="{{ route('usuarios.index') }}">Cancelar</a>
         

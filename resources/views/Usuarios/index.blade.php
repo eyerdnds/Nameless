@@ -1,24 +1,9 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Nameless</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-
 @extends('layouts.app')
 
 @section('content')
 
 <div class="container mt-4">
 
-    <!-- HEADER -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="mb-0">Nameless 🧢</h1>
-    </div>
-
-    <!-- ADMIN -->
     @if(auth()->user()->is_admin)
 
         <hr>
@@ -70,11 +55,22 @@
                                       class="d-inline">
                                     @csrf
                                     @method('DELETE')
-                                    <button class="btn btn-danger btn-sm"
+                                    <button type="submit" class="btn btn-danger btn-sm"
                                             onclick="return confirm('¿Eliminar usuario?')">
                                         Eliminar
                                     </button>
                                 </form>
+
+                                <form action="{{ route('usuarios.notificar', $usuario->id) }}" 
+                                      method="POST" 
+                                      class="d-inline">
+                                    @csrf
+                                    <button type="submit" class="btn btn-info btn-sm text-white"
+                                            onclick="return confirm('¿Enviar notificación de promociones a {{ $usuario->nombre }}?')">
+                                        Notificar
+                                    </button>
+                                </form>
+
                             </td>
                         </tr>
                         @endforeach
@@ -89,5 +85,3 @@
 </div>
 
 @endsection
-</body>
-</html>

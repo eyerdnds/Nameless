@@ -19,6 +19,6 @@ class Pedido extends Model
 
     public function user()  
     {  
-        return $this->belongsTo(Usuarios::class);  
+        return $this->belongsTo(Usuarios::class, "usuarios_id");  
     }
 }

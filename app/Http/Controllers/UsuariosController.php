@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 use App\Models\Usuarios;
 use Illuminate\Support\Facades\Http;
+use App\Mail\AdminAvisoMail;
+use Illuminate\Support\Facades\Mail;
 
 
 class UsuariosController extends Controller
@@ -42,7 +44,8 @@ class UsuariosController extends Controller
             'password' => Hash::make($request->password), // se encripta automáticamente por el cast 'hashed'
             'telefono' => $request->telefono,
             'rol' => $request->rol,
-            'activo' => $request->activo
+            'activo' => $request->activo,
+            'is_admin' => $request->has('is_admin')
         ]);
 
         return redirect()->route('usuarios.index');
@@ -66,7 +69,6 @@ class UsuariosController extends Controller
         
         $data = $request->all();
         
-        
         if ($request->filled('password')) {
             $data['password'] = bcrypt($request->password);
         } else {
@@ -74,14 +76,49 @@ class UsuariosController extends Controller
         }
 
         $usuario->update($data);
-        return redirect()->route('usuarios.index')->with('success', 'Usuario actualizado');
+        
+        return redirect()->route('usuarios.index')->with('success', '¡El usuario fue actualizado correctamente!');
     }
 
     public function destroy($id)
     {
-        $usuario = Usuarios::findOrFail($id);
-        $usuario->delete();
-        return redirect()->route('usuarios.index')->with('success', 'Usuario eliminado');
+        try {
+            $usuario = Usuarios::findOrFail($id);
+            
+            // Prohibir la eliminación de la cuenta actual
+            if (auth()->user()->id == $id) {
+                // ALERTA DE ERROR (Roja) - Regla de negocio
+                return redirect()->route('usuarios.index')->with('error', 'Acción denegada: No puedes eliminar tu propia cuenta mientras estás en sesión.');
+            }
+
+            $usuario->delete();
+            
+            // Al borrar el usuario
+            return redirect()->route('usuarios.index')->with('warning', 'El usuario ha sido eliminado del sistema definitivamente.');
+
+        } catch (\Exception $e) {
+            // si falla la base de datos
+            return redirect()->route('usuarios.index')->with('error', 'Ocurrió un error inesperado al intentar eliminar el usuario.');
+        }
+    }
+
+    public function enviarNotificacion($id)
+    {
+        try {
+            $usuario = Usuarios::findOrFail($id);
+            
+            $asunto = "Actualización del Sistema";
+            $mensaje = "Te notificamos que hay nuevos cambios y promociones en la tienda. ¡Entra a revisar!";
+
+            Mail::to($usuario->email)->send(new AdminAvisoMail($usuario, $asunto, $mensaje));
+
+            return redirect()->route('usuarios.index')
+                ->with('success', 'Aviso enviado correctamente a ' . $usuario->email);
+
+        } catch (\Exception $e) {
+            return redirect()->route('usuarios.index')
+                ->with('error', 'Fallo al enviar el correo. Revisa la conexión.' . $e->getMessage());
+        }
     }
 
 }

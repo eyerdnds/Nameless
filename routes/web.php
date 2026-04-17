@@ -12,10 +12,6 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::middleware(['auth'])->group(function () {
-   Route::resource('usuarios', UsuariosController::class); 
-});
-
 Route::get('/registro', [
     AuthController::class, 'registerForm'
 ])->name('registro');
@@ -44,6 +40,12 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin-dashboard',[
         AuthController::class, 'adminDashboard'
      ])->name('admin-dashboard');
+});
+
+Route::middleware(['auth'])->group(function () {
+    Route::resource('usuarios', UsuariosController::class); 
+    
+    Route::post('/usuarios/{id}/notificar', [UsuariosController::class, 'enviarNotificacion'])->name('usuarios.notificar');
 });
 
 Route::get('/home', [HomeController::class, 'index'])->middleware('auth')->name('home');

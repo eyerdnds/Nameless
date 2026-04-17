@@ -56,28 +56,32 @@
 {{-- CONTENIDO --}}
 <div class="container mt-4">
 
-    {{-- ALERTAS BONITAS --}}
-    @if(session('error'))
-        <div class="alert alert-danger shadow-sm">
-            {{ session('error') }}
-        </div>
-    @endif
-
-    @if(session('success'))
-        <div class="alert alert-success shadow-sm">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    @if(session('warning'))
-        <div class="alert alert-warning shadow-sm">
-            {{ session('warning') }}
-        </div>
-    @endif
-
     {{-- CARD GENERAL --}}
     <div class="card shadow-lg border-0 rounded-4">
         <div class="card-body">
+
+            {{-- ZONA GLOBAL DE ALERTAS --}}
+            @if (session('success'))
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fa-solid fa-check-circle me-1"></i> {{ session('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+
+            @if (session('warning'))
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <i class="fa-solid fa-triangle-exclamation me-1"></i> {{ session('warning') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+
+            @if (session('error'))
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fa-solid fa-circle-xmark me-1"></i> {{ session('error') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+            {{-- FIN ZONA DE ALERTAS --}}
 
             @yield('content')
 
@@ -90,6 +94,22 @@
 <footer class="text-center mt-4 mb-3 text-muted">
     <small>© {{ date('Y') }} Nameless - 🧢</small>
 </footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        
+        setTimeout(function() {
+            let alertas = document.querySelectorAll('.alert');
+            
+            alertas.forEach(function(alerta) {
+                
+                alerta.classList.remove('show');
+                
+                setTimeout(() => alerta.remove(), 150);
+            });
+        }, 3000);
+    });
+</script>
 
 </body>
 </html>

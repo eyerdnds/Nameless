@@ -8,12 +8,6 @@
     Nuevo Pedido
 </a>
 
-@if(session('success'))
-    <div class="alert alert-success">
-        {{ session('success') }}
-    </div>
-@endif
-
 <div class="card">
     <div class="card-body">
 
@@ -30,7 +24,7 @@
             <tbody>
                 @foreach($pedidos as $pedido)
                 <tr>
-                    <td>{{ $pedido->user->name ?? 'N/A' }}</td>
+                    <td>{{ $pedido->user->nombre ?? 'N/A' }}</td>
                     <td>{{ $pedido->gorra->nombre }}</td>
                     <td>{{ $pedido->cantidad }}</td>
 

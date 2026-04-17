@@ -38,7 +38,8 @@ class GorraController extends Controller
             'imagen' => $request->imagen
         ]);
 
-        return redirect()->route('gorras.index');
+        return redirect()->route('gorras.index')
+            ->with('success', '¡Gorra registrada exitosamente!');
     }
 
     /**
@@ -73,7 +74,7 @@ class GorraController extends Controller
         $gorra->update($data);
 
         return redirect()->route('gorras.index')
-            ->with('success', 'Gorra actualizada');
+            ->with('success', 'Los datos de la gorra fueron actualizados.');
     }
 
     /**
@@ -81,11 +82,17 @@ class GorraController extends Controller
      */
     public function destroy($id)
     {
-        $gorra = Gorra::findOrFail($id);
+        try {
+            $gorra = Gorra::findOrFail($id);
+            $gorra->delete();
 
-        $gorra->delete();
+            return redirect()->route('gorras.index')
+                ->with('warning', 'La gorra ha sido eliminada del inventario.');
 
-        return redirect()->route('gorras.index')
-            ->with('success', 'Gorra eliminada');
+        } catch (\Exception $e) {
+            
+            return redirect()->route('gorras.index')
+                ->with('error', 'Ocurrió un error al intentar eliminar la gorra.');
+        }
     }
 }

@@ -30,8 +30,9 @@ class PedidoController extends Controller
             'cantidad' => $request->cantidad
         ]);
 
+        // ALERTA VERDE
         return redirect()->route('pedidos.index')
-            ->with('success', 'Pedido realizado');
+            ->with('success', '¡El pedido se ha registrado exitosamente!');
     }
 
     public function edit($id)
@@ -51,17 +52,25 @@ class PedidoController extends Controller
             'cantidad' => $request->cantidad
         ]);
 
+        // ALERTA AZUL
         return redirect()->route('pedidos.index')
-            ->with('success', 'Pedido actualizado');
+            ->with('success', 'El pedido fue actualizado correctamente.');
     }
 
     public function destroy($id)
     {
-        $pedido = Pedido::findOrFail($id);
+        try {
+            $pedido = Pedido::findOrFail($id);
+            $pedido->delete();
 
-        $pedido->delete();
+            // ALERTA AMARILLA
+            return redirect()->route('pedidos.index')
+                ->with('warning', 'El pedido ha sido eliminado/cancelado.');
 
-        return redirect()->route('pedidos.index')
-            ->with('success', 'Pedido eliminado');
+        } catch (\Exception $e) {
+            // ALERTA ROJA
+            return redirect()->route('pedidos.index')
+                ->with('error', 'Ocurrió un error al intentar eliminar este pedido.');
+        }
     }
 }

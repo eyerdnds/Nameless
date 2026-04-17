@@ -41,6 +41,13 @@
         </select>
         <br><br>
 
+        <div>
+            <input type="checkbox" name="is_admin" value="1">
+            <label>Es administrador</label>
+        </div>
+
+        <br><br>
+
         <button type="submit">Guardar</button>
 
     </form>

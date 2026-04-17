@@ -52,7 +52,6 @@ class AuthController extends Controller
 
     // Método para iniciar sesión
     public function login(Request $request){
-
         
         //Validar los valores del formulario
         $data = $request->validate([
@@ -63,10 +62,8 @@ class AuthController extends Controller
         // Realizar intento de inicio de sesión
         if(Auth::attempt($data)){
             // Obtener información de la sesión y generar sus credenciales
-            $request -> session()->regenerate();
+            $request->session()->regenerate();
 
-            $user = Auth::user();
-            Mail::to('pbjo231105@upemor.edu.mx')->send(new LoginMail($user));
             // Redireccionar al usuario con su sesión iniciada
             return redirect()->route('home');
         } 
@@ -75,7 +72,6 @@ class AuthController extends Controller
         return back()->withErrors([
             'email' => 'Datos incorrectos',
         ]);
-
     }
 
     //Método para cerrar sesión e validar las credenciales
